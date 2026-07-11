@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>vague bleue - Caffé Resto</title>
+    <title>Vague Bleue - Caffé Resto</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -18,6 +19,32 @@
             --gold-light: #e0c992;
             --text-dark: #1a2a3a;
             --text-mid: #4a5568;
+            --card-bg: #ffffff;
+            --section-bg: #ffffff;
+            --sand-section: #faf3eb;
+            --border-color: rgba(0,0,0,0.05);
+            --shadow-color: rgba(0,0,0,0.05);
+            --shadow-color-hover: rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --ocean-deep: #0a1929;
+            --ocean-mid: #0f2942;
+            --ocean-light: #4a90e2;
+            --sand: #2a3547;
+            --sand-light: #1a2332;
+            --foam: #1e2a3a;
+            --white: #0d1926;
+            --gold: #d4b578;
+            --gold-light: #e8c896;
+            --text-dark: #e8eef5;
+            --text-mid: #a0aec0;
+            --card-bg: #1a2332;
+            --section-bg: #0d1926;
+            --sand-section: #131f2e;
+            --border-color: rgba(255,255,255,0.08);
+            --shadow-color: rgba(0,0,0,0.4);
+            --shadow-color-hover: rgba(0,0,0,0.6);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,8 +53,9 @@
         body {
             font-family: 'Lato', sans-serif;
             color: var(--text-dark);
-            background: var(--white);
+            background: var(--section-bg);
             overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         body[dir="rtl"] { direction: rtl; text-align: right; }
@@ -36,6 +64,8 @@
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes bubbleUp { 0% { transform: translateY(100%) scale(0); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-100vh) scale(1); opacity: 0; } }
         @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes shine { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
 
         .animate-on-scroll { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
         .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
@@ -52,28 +82,49 @@
             padding: 10px 0;
             box-shadow: 0 4px 30px rgba(0,0,0,0.2);
         }
+        [data-theme="dark"] .navbar.scrolled { background: rgba(10, 25, 41, 0.95); }
         .nav-container {
             max-width: 1400px; margin: 0 auto; padding: 0 30px;
             display: flex; justify-content: space-between; align-items: center;
         }
         .nav-logo {
             font-family: 'Dancing Script', cursive;
-            font-size: 2rem; color: var(--white);
+            font-size: 2rem; color: #ffffff;
             text-decoration: none;
             text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
         }
         .nav-logo span { color: var(--gold-light); }
         .nav-links { display: flex; list-style: none; gap: 5px; align-items: center; }
         .nav-links a {
-            color: var(--white); text-decoration: none;
+            color: #ffffff; text-decoration: none;
             padding: 8px 16px; border-radius: 25px;
             font-size: 0.9rem; letter-spacing: 0.5px;
             transition: all 0.3s ease; text-transform: uppercase;
         }
         .nav-links a:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
-        .nav-links a.active { background: var(--gold); color: var(--white); }
+        .nav-links a.active { background: var(--gold); color: #ffffff; }
 
-        .lang-selector { position: relative; margin-left: 15px; }
+        /* THEME TOGGLE */
+        .theme-toggle {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+            transform: rotate(20deg);
+        }
+
+        .lang-selector { position: relative; margin-left: 10px; }
         .lang-btn {
             background: rgba(255,255,255,0.15);
             border: 1px solid rgba(255,255,255,0.3);
@@ -85,7 +136,7 @@
         .lang-btn:hover { background: rgba(255,255,255,0.25); }
         .lang-dropdown {
             position: absolute; top: 45px; right: 0;
-            background: white; border-radius: 15px;
+            background: var(--card-bg); border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
             overflow: hidden; display: none;
             min-width: 160px; z-index: 1001;
@@ -113,6 +164,9 @@
             overflow: hidden;
             background: linear-gradient(135deg, #0c2340 0%, #1a3a5c 30%, #2c5f8a 60%, #5b9bd5 100%);
         }
+        [data-theme="dark"] .hero {
+            background: linear-gradient(135deg, #050d17 0%, #0a1929 30%, #0f2942 60%, #1a3a5c 100%);
+        }
         .hero-bg-animation { position: absolute; inset: 0; overflow: hidden; }
         .bubble {
             position: absolute; bottom: -20px;
@@ -132,7 +186,7 @@
         .hero h1 {
             font-family: 'Dancing Script', cursive;
             font-size: clamp(3rem, 8vw, 7rem);
-            color: var(--white); margin-bottom: 10px;
+            color: #ffffff; margin-bottom: 10px;
             text-shadow: 3px 3px 20px rgba(0,0,0,0.3);
         }
         .hero h1 span { color: var(--gold-light); }
@@ -151,7 +205,7 @@
 
         .btn-primary {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--ocean-deep);
+            color: #1a3a5c;
             padding: 16px 40px; border: none;
             border-radius: 50px; font-size: 1rem;
             font-weight: 700; cursor: pointer;
@@ -164,7 +218,7 @@
         .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 35px rgba(201,169,110,0.6); }
 
         .btn-secondary {
-            background: transparent; color: var(--white);
+            background: transparent; color: #ffffff;
             padding: 16px 40px;
             border: 2px solid rgba(255,255,255,0.4);
             border-radius: 50px; font-size: 1rem;
@@ -174,7 +228,7 @@
             transition: all 0.4s ease;
             text-transform: uppercase; letter-spacing: 1px;
         }
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--white); transform: translateY(-3px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: #ffffff; transform: translateY(-3px); }
 
         .scroll-indicator {
             position: absolute; bottom: 40px; left: 50%;
@@ -207,7 +261,7 @@
         .section-header h2 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--ocean-deep); margin-bottom: 20px;
+            color: var(--text-dark); margin-bottom: 20px;
         }
         .section-header .divider {
             width: 80px; height: 3px;
@@ -217,10 +271,10 @@
         .section-header p { color: var(--text-mid); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
 
         /* ABOUT */
-        .about-section { background: var(--sand-light); position: relative; overflow: hidden; }
+        .about-section { background: var(--sand-section); position: relative; overflow: hidden; transition: background 0.4s ease; }
         .about-section::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0;
-            height: 100px; background: linear-gradient(to bottom, var(--white), transparent);
+            height: 100px; background: linear-gradient(to bottom, var(--section-bg), transparent);
         }
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
         .about-image-container { position: relative; }
@@ -244,9 +298,9 @@
         }
         .about-float-card {
             position: absolute; bottom: -20px; right: -20px;
-            background: white; padding: 20px 30px;
+            background: var(--card-bg); padding: 20px 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 40px var(--shadow-color-hover);
             display: flex; align-items: center; gap: 15px;
         }
         .about-float-card .icon {
@@ -256,23 +310,23 @@
             align-items: center; justify-content: center;
             font-size: 1.5rem;
         }
-        .about-float-card .text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ocean-deep); }
+        .about-float-card .text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text-dark); }
         .about-float-card .text span { display: block; font-family: 'Lato', sans-serif; font-size: 0.8rem; color: var(--text-mid); }
         .about-content p { color: var(--text-mid); line-height: 1.9; margin-bottom: 20px; font-size: 1.05rem; }
         .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
         .about-feature {
             display: flex; align-items: center; gap: 12px;
-            padding: 15px; background: white;
+            padding: 15px; background: var(--card-bg);
             border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 3px 15px var(--shadow-color);
             transition: all 0.3s ease;
         }
-        .about-feature:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .about-feature:hover { transform: translateY(-3px); box-shadow: 0 8px 25px var(--shadow-color-hover); }
         .about-feature .feat-icon { font-size: 1.5rem; }
-        .about-feature .feat-text { font-weight: 600; color: var(--ocean-deep); font-size: 0.9rem; }
+        .about-feature .feat-text { font-weight: 600; color: var(--text-dark); font-size: 0.9rem; }
 
         /* MENU */
-        .menu-section { background: var(--white); }
+        .menu-section { background: var(--section-bg); transition: background 0.4s ease; }
         .menu-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 50px; flex-wrap: wrap; }
         .menu-tab {
             padding: 12px 28px;
@@ -293,7 +347,7 @@
         .menu-category.active { display: block; animation: fadeInUp 0.5s ease; }
         .menu-category-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem; color: var(--ocean-deep);
+            font-size: 1.8rem; color: var(--text-dark);
             text-align: center; margin-bottom: 40px; position: relative;
         }
         .menu-category-title::after {
@@ -307,11 +361,11 @@
         }
         .menu-item {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 18px 24px; background: var(--sand-light);
+            padding: 18px 24px; background: var(--sand-section);
             border-radius: 15px; transition: all 0.3s ease;
             cursor: pointer; border: 2px solid transparent;
         }
-        .menu-item:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); border-color: var(--ocean-light); }
+        .menu-item:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--shadow-color-hover); border-color: var(--ocean-light); }
         .menu-item.selected { border-color: var(--gold); background: rgba(201,169,110,0.08); }
         .menu-item-left { display: flex; align-items: center; gap: 15px; flex: 1; }
         .menu-item-checkbox {
@@ -323,7 +377,7 @@
         }
         .menu-item.selected .menu-item-checkbox { background: var(--gold); border-color: var(--gold); }
         .menu-item.selected .menu-item-checkbox::after { content: '✓'; color: white; font-size: 0.8rem; font-weight: bold; }
-        .menu-item-name { font-weight: 600; color: var(--ocean-deep); font-size: 0.95rem; }
+        .menu-item-name { font-weight: 600; color: var(--text-dark); font-size: 0.95rem; }
         .menu-item-price {
             font-family: 'Playfair Display', serif;
             font-size: 1.1rem; color: var(--gold);
@@ -336,7 +390,7 @@
             gap: 25px; max-width: 1200px; margin: 0 auto 40px;
         }
         .breakfast-card {
-            background: linear-gradient(135deg, var(--sand-light), var(--white));
+            background: linear-gradient(135deg, var(--sand-section), var(--card-bg));
             border-radius: 20px; padding: 30px;
             border: 2px solid transparent;
             transition: all 0.3s ease; cursor: pointer;
@@ -346,10 +400,10 @@
             content: ''; position: absolute; top: 0; left: 0; right: 0;
             height: 4px; background: linear-gradient(to right, var(--ocean-light), var(--gold));
         }
-        .breakfast-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); border-color: var(--ocean-light); }
+        .breakfast-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px var(--shadow-color-hover); border-color: var(--ocean-light); }
         .breakfast-card.selected { border-color: var(--gold); box-shadow: 0 10px 30px rgba(201,169,110,0.2); }
         .breakfast-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px; }
-        .breakfast-card h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ocean-deep); }
+        .breakfast-card h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text-dark); }
         .breakfast-card .price-tag {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
             color: white; padding: 6px 16px;
@@ -369,8 +423,12 @@
         .reservation-section {
             background: linear-gradient(135deg, var(--ocean-deep) 0%, #0c2340 100%);
             position: relative; overflow: hidden;
+            transition: background 0.4s ease;
         }
-        .reservation-section .section-header h2 { color: var(--white); }
+        [data-theme="dark"] .reservation-section {
+            background: linear-gradient(135deg, #050d17 0%, #0a1929 100%);
+        }
+        .reservation-section .section-header h2 { color: #ffffff; }
         .reservation-section .section-header .overline { color: var(--gold-light); }
         .reservation-section .section-header p { color: rgba(255,255,255,0.6); }
 
@@ -407,7 +465,6 @@
         .form-group select option { background: var(--ocean-deep); color: white; }
         .form-group textarea { resize: vertical; min-height: 100px; }
 
-        /* QUICK TIME PICKER */
         .quick-time-label {
             color: rgba(255,255,255,0.5);
             font-size: 0.75rem;
@@ -441,7 +498,7 @@
         .quick-time-btn.active {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
             border-color: var(--gold);
-            color: var(--ocean-deep);
+            color: #1a3a5c;
             font-weight: 700;
         }
 
@@ -471,12 +528,11 @@
         .submit-btn {
             width: 100%; padding: 18px;
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--ocean-deep); border: none;
+            color: #1a3a5c; border: none;
             border-radius: 15px; font-size: 1.1rem;
             font-weight: 700; cursor: pointer;
             text-transform: uppercase; letter-spacing: 2px;
             transition: all 0.4s ease; margin-top: 10px;
-            position: relative; overflow: hidden;
         }
         .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(201,169,110,0.4); }
         .submit-btn:disabled { opacity: 0.6; cursor: wait; }
@@ -484,7 +540,7 @@
             display: none;
             width: 20px; height: 20px;
             border: 3px solid rgba(26,58,92,0.3);
-            border-top-color: var(--ocean-deep);
+            border-top-color: #1a3a5c;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-right: 10px;
@@ -492,16 +548,284 @@
         }
         .submit-btn.loading .spinner { display: inline-block; }
 
-        /* INFO & MAP */
-        .info-section { background: var(--sand-light); }
-        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
-        .info-card {
-            background: var(--white); border-radius: 20px;
-            padding: 40px; text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        /* =========== REVIEWS SECTION =========== */
+        .reviews-section {
+            background: var(--sand-section);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease;
+        }
+
+        .reviews-section::before {
+            content: '⭐';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.03;
+            top: 20%; right: -50px;
+            transform: rotate(15deg);
+        }
+
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-mid);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        /* Review Form */
+        .review-form-container {
+            max-width: 700px;
+            margin: 0 auto 60px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px var(--shadow-color-hover);
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .review-form-container h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .rating-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 25px;
+            direction: ltr;
+        }
+
+        .star-input {
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #d1d5db;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        [data-theme="dark"] .star-input { color: #3a4655; }
+
+        .star-input:hover,
+        .star-input.hovered,
+        .star-input.active {
+            color: var(--gold);
+            transform: scale(1.15);
+        }
+
+        .review-form-group {
+            margin-bottom: 20px;
+        }
+
+        .review-form-group label {
+            display: block;
+            color: var(--text-mid);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .review-form-group input,
+        .review-form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--sand-section);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-family: 'Lato', sans-serif;
             transition: all 0.3s ease;
         }
-        .info-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+
+        .review-form-group input:focus,
+        .review-form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(201,169,110,0.15);
+        }
+
+        .review-form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .review-submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #1a3a5c;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .review-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201,169,110,0.4);
+        }
+
+        /* Reviews Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px; right: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--gold);
+            opacity: 0.15;
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px var(--shadow-color-hover);
+            border-color: var(--gold);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            border: 2px solid var(--gold);
+        }
+
+        .review-author {
+            flex: 1;
+        }
+
+        .review-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-mid);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .review-stars .empty {
+            color: #d1d5db;
+        }
+
+        [data-theme="dark"] .review-stars .empty { color: #3a4655; }
+
+        .review-text {
+            color: var(--text-mid);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: var(--text-mid);
+            padding: 60px 20px;
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+
+        .no-reviews-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        /* INFO & MAP */
+        .info-section { background: var(--section-bg); transition: background 0.4s ease; }
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
+        .info-card {
+            background: var(--card-bg); border-radius: 20px;
+            padding: 40px; text-align: center;
+            box-shadow: 0 10px 40px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        .info-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px var(--shadow-color-hover); }
         .info-card .icon-circle {
             width: 80px; height: 80px;
             background: linear-gradient(135deg, var(--ocean-light), var(--ocean-mid));
@@ -509,18 +833,18 @@
             align-items: center; justify-content: center;
             margin: 0 auto 25px; font-size: 2rem;
         }
-        .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--ocean-deep); margin-bottom: 20px; }
+        .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-dark); margin-bottom: 20px; }
         .info-card p, .info-card a { color: var(--text-mid); line-height: 2; font-size: 1rem; }
         .info-card a { text-decoration: none; color: var(--ocean-mid); font-weight: 600; transition: color 0.3s; }
         .info-card a:hover { color: var(--gold); }
         .hours-table { width: 100%; text-align: left; }
-        .hours-table tr { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .hours-table td:first-child { font-weight: 600; color: var(--ocean-deep); }
+        .hours-table tr { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+        .hours-table td:first-child { font-weight: 600; color: var(--text-dark); }
         .hours-table td:last-child { color: var(--text-mid); }
 
         .map-container {
             border-radius: 20px; overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 40px var(--shadow-color-hover);
             position: relative;
         }
         .map-container iframe { width: 100%; height: 400px; border: none; display: block; }
@@ -535,7 +859,7 @@
         .map-overlay-text p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
         .map-directions-btn {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--ocean-deep); padding: 12px 28px;
+            color: #1a3a5c; padding: 12px 28px;
             border-radius: 50px; text-decoration: none;
             font-weight: 700; font-size: 0.9rem;
             display: flex; align-items: center; gap: 8px;
@@ -548,15 +872,18 @@
             background: linear-gradient(135deg, #0a1628, #1a2a3a);
             padding: 60px 0 30px; color: rgba(255,255,255,0.5);
         }
+        [data-theme="dark"] .footer {
+            background: linear-gradient(135deg, #030811, #060f1c);
+        }
         .footer-content {
             max-width: 1400px; margin: 0 auto; padding: 0 30px;
             display: grid; grid-template-columns: 2fr 1fr 1fr;
             gap: 50px; margin-bottom: 40px;
         }
-        .footer-brand .logo { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--white); margin-bottom: 15px; }
+        .footer-brand .logo { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #ffffff; margin-bottom: 15px; }
         .footer-brand .logo span { color: var(--gold); }
         .footer-brand p { line-height: 1.8; margin-bottom: 20px; }
-        .footer h4 { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 20px; }
+        .footer h4 { color: #ffffff; font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 20px; }
         .footer-links { list-style: none; }
         .footer-links li { margin-bottom: 10px; }
         .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; transition: all 0.3s; }
@@ -576,7 +903,7 @@
         }
         .modal-overlay.active { display: flex; animation: fadeInUp 0.3s ease; }
         .modal {
-            background: white; border-radius: 25px;
+            background: var(--card-bg); border-radius: 25px;
             padding: 50px; max-width: 500px;
             width: 100%; text-align: center; position: relative;
         }
@@ -592,7 +919,7 @@
             align-items: center; justify-content: center;
             margin: 0 auto 25px; font-size: 2.5rem;
         }
-        .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--ocean-deep); margin-bottom: 15px; }
+        .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 15px; }
         .modal p { color: var(--text-mid); line-height: 1.8; margin-bottom: 25px; }
 
         /* TOAST */
@@ -636,7 +963,7 @@
             }
             .nav-links.active { right: 0; box-shadow: -10px 0 40px rgba(0,0,0,0.3); }
             .hamburger { display: flex; }
-            .lang-selector { margin-left: 0; margin-top: 10px; }
+            .lang-selector, .theme-toggle { margin-left: 0; margin-top: 10px; }
             .form-grid { grid-template-columns: 1fr; }
             .reservation-form { padding: 30px 20px; }
             .about-features { grid-template-columns: 1fr; }
@@ -646,6 +973,9 @@
             .about-float-card { position: relative; bottom: auto; right: auto; margin-top: 15px; }
             .map-overlay { flex-direction: column; gap: 15px; align-items: flex-start; }
             .map-container iframe { height: 300px; }
+            .review-form-container { padding: 25px 20px; }
+            .reviews-stats { gap: 30px; }
+            .stat-value { font-size: 2.2rem; }
         }
         @media (max-width: 480px) {
             section { padding: 60px 0; }
@@ -660,12 +990,13 @@
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">Vague <span>Bleu</span></a>
+            <a href="#hero" class="nav-logo">Vague <span>Bleue</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#hero" class="active" data-i18n="nav_home">Accueil</a></li>
                 <li><a href="#about" data-i18n="nav_about">À Propos</a></li>
                 <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
                 <li><a href="#reservation" data-i18n="nav_reservation">Réservation</a></li>
+                <li><a href="#reviews" data-i18n="nav_reviews">Avis</a></li>
                 <li><a href="#info" data-i18n="nav_contact">Contact</a></li>
                 <li>
                     <div class="lang-selector">
@@ -681,6 +1012,11 @@
                         </div>
                     </div>
                 </li>
+                <li>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="themeToggle">
+                        🌙
+                    </button>
+                </li>
             </ul>
             <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
                 <span></span><span></span><span></span>
@@ -693,7 +1029,7 @@
         <div class="hero-bg-animation" id="heroBubbles"></div>
         <div class="hero-content">
             <div class="hero-badge" data-i18n="hero_badge">Caffé - Resto</div>
-            <h1>Vague <span>Bleu</span></h1>
+            <h1>Vague <span>Bleue</span></h1>
             <p class="hero-subtitle" data-i18n="hero_subtitle">Saveurs de la Méditerranée</p>
             <p class="hero-tagline" data-i18n="hero_tagline">Où chaque vague apporte une nouvelle saveur</p>
             <div class="hero-buttons">
@@ -730,10 +1066,10 @@
                 <div class="about-content animate-on-scroll">
                     <div class="section-header" style="text-align:left; margin-bottom:25px;">
                         <span class="overline" data-i18n="about_overline">Notre Histoire</span>
-                        <h2 data-i18n="about_title">Bienvenue au vague bleue</h2>
+                        <h2 data-i18n="about_title">Bienvenue au Vague Bleue</h2>
                         <div class="divider" style="margin:15px 0;"></div>
                     </div>
-                    <p data-i18n="about_p1">Niché au bord de la mer sur la Corniche de Bizerte, vague bleue est plus qu'un simple restaurant — c'est une expérience.</p>
+                    <p data-i18n="about_p1">Niché au bord de la mer sur la Corniche de Bizerte, Vague Bleue est plus qu'un simple restaurant — c'est une expérience.</p>
                     <p data-i18n="about_p2">Du café Lavazza italien authentique aux petits déjeuners copieux, chaque plat est préparé avec passion.</p>
                     <div class="about-features">
                         <div class="about-feature"><span class="feat-icon">🌊</span><span class="feat-text" data-i18n="feat_beach">Vue sur la mer</span></div>
@@ -1009,6 +1345,67 @@
         </div>
     </section>
 
+    <!-- ⭐ REVIEWS SECTION ⭐ -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="overline" data-i18n="reviews_overline">Ce qu'ils disent</span>
+                <h2 data-i18n="reviews_title">Avis de nos Clients</h2>
+                <div class="divider"></div>
+                <p data-i18n="reviews_desc">Partagez votre expérience et découvrez ce que pensent nos clients</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="reviews-stats animate-on-scroll">
+                <div class="stat-item">
+                    <div class="stat-value" id="statAverage">0.0</div>
+                    <div class="stat-stars" id="statStars">☆☆☆☆☆</div>
+                    <div class="stat-label" data-i18n="stat_average">Note Moyenne</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statCount">0</div>
+                    <div class="stat-label" data-i18n="stat_reviews">Avis Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label" data-i18n="stat_service">Service Passion</div>
+                </div>
+            </div>
+
+            <!-- Review Submission Form -->
+            <div class="review-form-container animate-on-scroll">
+                <h3 data-i18n="review_form_title">✍️ Laissez votre avis</h3>
+                
+                <div class="rating-input" id="ratingInput">
+                    <span class="star-input" data-value="1">★</span>
+                    <span class="star-input" data-value="2">★</span>
+                    <span class="star-input" data-value="3">★</span>
+                    <span class="star-input" data-value="4">★</span>
+                    <span class="star-input" data-value="5">★</span>
+                </div>
+
+                <form id="reviewForm" onsubmit="submitReview(event)">
+                    <div class="review-form-group">
+                        <label data-i18n="review_name">Votre Nom *</label>
+                        <input type="text" id="reviewName" required placeholder="Ahmed B.">
+                    </div>
+                    <div class="review-form-group">
+                        <label data-i18n="review_comment">Votre Avis *</label>
+                        <textarea id="reviewText" required placeholder="Partagez votre expérience..."></textarea>
+                    </div>
+                    <button type="submit" class="review-submit-btn" data-i18n="review_submit">
+                        ⭐ Publier mon Avis
+                    </button>
+                </form>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
     <!-- INFO & MAP -->
     <section class="info-section" id="info">
         <div class="section-container">
@@ -1055,7 +1452,7 @@
                 </iframe>
                 <div class="map-overlay">
                     <div class="map-overlay-text">
-                        <h3>vague bleue</h3>
+                        <h3>Vague Bleue</h3>
                         <p data-i18n="info_address_text">Route touristique, 7000 La Corniche, Bizerte</p>
                     </div>
                     <a href="https://www.google.com/maps/dir/?api=1&destination=Route+touristique+7000+La+Corniche+Bizerte+Tunisia" target="_blank" class="map-directions-btn" data-i18n="map_directions">
@@ -1070,7 +1467,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <div class="logo">Vague <span>Bleu</span></div>
+                <div class="logo">Vague <span>Bleue</span></div>
                 <p data-i18n="footer_desc">Un havre de paix sur la Corniche de Bizerte. Savourez les meilleurs cafés, jus frais et plats méditerranéens dans une ambiance beach-chic inoubliable.</p>
             </div>
             <div>
@@ -1080,6 +1477,7 @@
                     <li><a href="#about" data-i18n="nav_about">À Propos</a></li>
                     <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
                     <li><a href="#reservation" data-i18n="nav_reservation">Réservation</a></li>
+                    <li><a href="#reviews" data-i18n="nav_reviews">Avis</a></li>
                 </ul>
             </div>
             <div>
@@ -1093,7 +1491,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 vague bleue Caffé - Resto. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+            <p>© 2024 Vague Bleue Caffé - Resto. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
         </div>
     </footer>
 
@@ -1105,7 +1503,7 @@
             <div class="success-icon">✓</div>
             <h3 data-i18n="modal_title">Réservation Envoyée!</h3>
             <p id="modalMessage" data-i18n="modal_message">Votre demande de réservation a été envoyée. Le restaurant vous contactera bientôt pour confirmer.</p>
-            <div id="modalDetails" style="text-align:left; background: var(--sand-light); padding: 20px; border-radius: 15px; margin-bottom: 20px;"></div>
+            <div id="modalDetails" style="text-align:left; background: var(--sand-section); padding: 20px; border-radius: 15px; margin-bottom: 20px;"></div>
             <a href="#hero" class="btn-primary" onclick="closeModal()" data-i18n="modal_close">Parfait! 🎉</a>
         </div>
     </div>
@@ -1114,23 +1512,26 @@
 
     <script>
         // ========================================================
-        // 📧 CHANGE YOUR EMAIL HERE ⬇️  (Just replace this one line)
+        // 📧 CHANGE YOUR EMAIL HERE ⬇️
         // ========================================================
-        const RESTAURANT_EMAIL = "vaguebleu.reservations@gmail.com";
+        const RESTAURANT_EMAIL = "vaguebleue.reservations@gmail.com";
         // ========================================================
 
         let selectedItems = {};
         let currentLang = 'fr';
+        let currentTheme = 'light';
+        let currentRating = 0;
 
+        // ============ TRANSLATIONS ============
         const translations = {
             fr: {
                 nav_home: "Accueil", nav_about: "À Propos", nav_menu: "Menu",
-                nav_reservation: "Réservation", nav_contact: "Contact",
+                nav_reservation: "Réservation", nav_reviews: "Avis", nav_contact: "Contact",
                 hero_badge: "Caffé - Resto", hero_subtitle: "Saveurs de la Méditerranée",
                 hero_tagline: "Où chaque vague apporte une nouvelle saveur",
                 hero_reserve_btn: "📅 Réserver une Table", hero_menu_btn: "📋 Voir le Menu",
-                about_overline: "Notre Histoire", about_title: "Bienvenue au vague bleue",
-                about_p1: "Niché au bord de la mer sur la Corniche de Bizerte, vague bleue est plus qu'un simple restaurant — c'est une expérience.",
+                about_overline: "Notre Histoire", about_title: "Bienvenue au Vague Bleue",
+                about_p1: "Niché au bord de la mer sur la Corniche de Bizerte, Vague Bleue est plus qu'un simple restaurant — c'est une expérience.",
                 about_p2: "Du café Lavazza italien authentique aux petits déjeuners copieux, chaque plat est préparé avec passion.",
                 about_float_text: "Excellence du Café Italien",
                 feat_beach: "Vue sur la mer", feat_coffee: "Café Lavazza",
@@ -1153,6 +1554,16 @@
                 form_preorder_no: "Non — je commanderai sur place",
                 form_notes: "Notes Spéciales", form_submit: "✨ Confirmer la Réservation",
                 form_sending: "Envoi en cours...",
+                reviews_overline: "Ce qu'ils disent", reviews_title: "Avis de nos Clients",
+                reviews_desc: "Partagez votre expérience et découvrez ce que pensent nos clients",
+                stat_average: "Note Moyenne", stat_reviews: "Avis Clients", stat_service: "Service Passion",
+                review_form_title: "✍️ Laissez votre avis",
+                review_name: "Votre Nom *", review_comment: "Votre Avis *",
+                review_submit: "⭐ Publier mon Avis",
+                review_placeholder_name: "Ahmed B.", review_placeholder_text: "Partagez votre expérience...",
+                no_reviews_msg: "Aucun avis pour le moment. Soyez le premier à partager votre expérience!",
+                rating_required: "Veuillez sélectionner une note",
+                review_added: "✅ Merci pour votre avis!",
                 info_overline: "Retrouvez-nous", info_title: "Informations",
                 info_address_title: "Adresse", info_address_text: "Route touristique, 7000 La Corniche, Bizerte",
                 info_hours_title: "Horaires d'Ouverture", info_contact_title: "Contactez-nous",
@@ -1164,7 +1575,7 @@
                 footer_address: "La Corniche, Bizerte", footer_everyday: "📅 Tous les jours",
                 footer_rights: "Tous droits réservés.",
                 modal_title: "✅ Réservation Envoyée!",
-                modal_message: "Votre demande de réservation a été envoyée automatiquement au restaurant. Nous vous contacterons très bientôt au numéro fourni pour confirmer.",
+                modal_message: "Votre demande de réservation a été envoyée automatiquement au restaurant. Nous vous contacterons très bientôt.",
                 modal_close: "Parfait! 🎉",
                 toast_added: "ajouté", toast_removed: "retiré",
                 toast_success: "✅ Réservation envoyée avec succès!",
@@ -1173,12 +1584,12 @@
             },
             en: {
                 nav_home: "Home", nav_about: "About", nav_menu: "Menu",
-                nav_reservation: "Reservation", nav_contact: "Contact",
+                nav_reservation: "Reservation", nav_reviews: "Reviews", nav_contact: "Contact",
                 hero_badge: "Caffé - Resto", hero_subtitle: "Mediterranean Flavors",
                 hero_tagline: "Where every wave brings a new flavor",
                 hero_reserve_btn: "📅 Book a Table", hero_menu_btn: "📋 View Menu",
-                about_overline: "Our Story", about_title: "Welcome to vague bleue",
-                about_p1: "Nestled by the sea on the Corniche of Bizerte, vague bleue is more than a restaurant — it's an experience.",
+                about_overline: "Our Story", about_title: "Welcome to Vague Bleue",
+                about_p1: "Nestled by the sea on the Corniche of Bizerte, Vague Bleue is more than a restaurant — it's an experience.",
                 about_p2: "From authentic Italian Lavazza coffee to hearty breakfasts, every dish is prepared with passion.",
                 about_float_text: "Italian Coffee Excellence",
                 feat_beach: "Sea view", feat_coffee: "Lavazza Coffee",
@@ -1201,6 +1612,16 @@
                 form_preorder_no: "No — I will order at the restaurant",
                 form_notes: "Special Notes", form_submit: "✨ Confirm Reservation",
                 form_sending: "Sending...",
+                reviews_overline: "What they say", reviews_title: "Customer Reviews",
+                reviews_desc: "Share your experience and see what our customers think",
+                stat_average: "Average Rating", stat_reviews: "Customer Reviews", stat_service: "Passionate Service",
+                review_form_title: "✍️ Leave your review",
+                review_name: "Your Name *", review_comment: "Your Review *",
+                review_submit: "⭐ Publish my Review",
+                review_placeholder_name: "Ahmed B.", review_placeholder_text: "Share your experience...",
+                no_reviews_msg: "No reviews yet. Be the first to share your experience!",
+                rating_required: "Please select a rating",
+                review_added: "✅ Thank you for your review!",
                 info_overline: "Find Us", info_title: "Information",
                 info_address_title: "Address", info_address_text: "Tourist Road, 7000 La Corniche, Bizerte",
                 info_hours_title: "Opening Hours", info_contact_title: "Contact Us",
@@ -1212,7 +1633,7 @@
                 footer_address: "La Corniche, Bizerte", footer_everyday: "📅 Every day",
                 footer_rights: "All rights reserved.",
                 modal_title: "✅ Reservation Sent!",
-                modal_message: "Your reservation request has been automatically sent to the restaurant. We will contact you soon at the number you provided to confirm.",
+                modal_message: "Your reservation request has been automatically sent to the restaurant. We will contact you soon.",
                 modal_close: "Perfect! 🎉",
                 toast_added: "added", toast_removed: "removed",
                 toast_success: "✅ Reservation sent successfully!",
@@ -1221,12 +1642,12 @@
             },
             ar: {
                 nav_home: "الرئيسية", nav_about: "من نحن", nav_menu: "القائمة",
-                nav_reservation: "حجز", nav_contact: "اتصل بنا",
+                nav_reservation: "حجز", nav_reviews: "التقييمات", nav_contact: "اتصل بنا",
                 hero_badge: "كافيه - مطعم", hero_subtitle: "نكهات البحر الأبيض المتوسط",
                 hero_tagline: "حيث كل موجة تحمل نكهة جديدة",
                 hero_reserve_btn: "📅 احجز طاولة", hero_menu_btn: "📋 عرض القائمة",
-                about_overline: "قصتنا", about_title: "مرحباً بكم في فاغ بلو",
-                about_p1: "يقع فاغ بلو على كورنيش بنزرت المطل على البحر، وهو أكثر من مجرد مطعم — إنه تجربة فريدة.",
+                about_overline: "قصتنا", about_title: "مرحباً بكم في فاغ بلوه",
+                about_p1: "يقع فاغ بلوه على كورنيش بنزرت المطل على البحر، وهو أكثر من مجرد مطعم — إنه تجربة فريدة.",
                 about_p2: "من قهوة لافاتزا الإيطالية الأصيلة إلى وجبات الإفطار الشهية، كل طبق يُحضر بشغف.",
                 about_float_text: "تميز القهوة الإيطالية",
                 feat_beach: "إطلالة بحرية", feat_coffee: "قهوة لافاتزا",
@@ -1249,6 +1670,16 @@
                 form_preorder_no: "لا — سأطلب في المطعم",
                 form_notes: "ملاحظات خاصة", form_submit: "✨ تأكيد الحجز",
                 form_sending: "جاري الإرسال...",
+                reviews_overline: "ماذا يقولون", reviews_title: "آراء عملائنا",
+                reviews_desc: "شارك تجربتك واكتشف ما يفكر به عملاؤنا",
+                stat_average: "متوسط التقييم", stat_reviews: "آراء العملاء", stat_service: "خدمة شغوفة",
+                review_form_title: "✍️ اترك تقييمك",
+                review_name: "اسمك *", review_comment: "تقييمك *",
+                review_submit: "⭐ نشر تقييمي",
+                review_placeholder_name: "أحمد ب.", review_placeholder_text: "شارك تجربتك...",
+                no_reviews_msg: "لا توجد تقييمات حتى الآن. كن أول من يشارك تجربته!",
+                rating_required: "الرجاء اختيار تقييم",
+                review_added: "✅ شكراً على تقييمك!",
                 info_overline: "كيف تجدنا", info_title: "معلومات",
                 info_address_title: "العنوان", info_address_text: "الطريق السياحية، 7000 الكورنيش، بنزرت",
                 info_hours_title: "ساعات العمل", info_contact_title: "اتصل بنا",
@@ -1260,7 +1691,7 @@
                 footer_address: "الكورنيش، بنزرت", footer_everyday: "📅 كل يوم",
                 footer_rights: "جميع الحقوق محفوظة.",
                 modal_title: "✅ تم إرسال الحجز!",
-                modal_message: "تم إرسال طلب الحجز إلى المطعم تلقائياً. سنتصل بك قريباً على الرقم الذي قدمته للتأكيد.",
+                modal_message: "تم إرسال طلب الحجز إلى المطعم تلقائياً. سنتصل بك قريباً.",
                 modal_close: "ممتاز! 🎉",
                 toast_added: "تمت الإضافة", toast_removed: "تمت الإزالة",
                 toast_success: "✅ تم إرسال الحجز بنجاح!",
@@ -1268,13 +1699,13 @@
                 map_directions: "🧭 اتجاهات"
             },
             es: {
-                nav_home: "Inicio", nav_about: "Acerca de", nav_menu: "Menú",
-                nav_reservation: "Reserva", nav_contact: "Contacto",
+                nav_home: "Inicio", nav_about: "Acerca", nav_menu: "Menú",
+                nav_reservation: "Reserva", nav_reviews: "Reseñas", nav_contact: "Contacto",
                 hero_badge: "Caffé - Resto", hero_subtitle: "Sabores del Mediterráneo",
                 hero_tagline: "Donde cada ola trae un nuevo sabor",
                 hero_reserve_btn: "📅 Reservar Mesa", hero_menu_btn: "📋 Ver Menú",
-                about_overline: "Nuestra Historia", about_title: "Bienvenidos a vague bleue",
-                about_p1: "Ubicado junto al mar en la Corniche de Bizerte, vague bleue es más que un restaurante — es una experiencia.",
+                about_overline: "Nuestra Historia", about_title: "Bienvenidos a Vague Bleue",
+                about_p1: "Ubicado junto al mar en la Corniche de Bizerte, Vague Bleue es más que un restaurante — es una experiencia.",
                 about_p2: "Desde el auténtico café italiano Lavazza hasta desayunos abundantes, cada plato se prepara con pasión.",
                 about_float_text: "Excelencia del Café Italiano",
                 feat_beach: "Vista al mar", feat_coffee: "Café Lavazza",
@@ -1297,6 +1728,16 @@
                 form_preorder_no: "No — ordenaré en el restaurante",
                 form_notes: "Notas Especiales", form_submit: "✨ Confirmar Reserva",
                 form_sending: "Enviando...",
+                reviews_overline: "Lo que dicen", reviews_title: "Reseñas de Clientes",
+                reviews_desc: "Comparta su experiencia y descubra lo que piensan nuestros clientes",
+                stat_average: "Calificación Promedio", stat_reviews: "Reseñas", stat_service: "Servicio Apasionado",
+                review_form_title: "✍️ Deje su reseña",
+                review_name: "Su Nombre *", review_comment: "Su Reseña *",
+                review_submit: "⭐ Publicar mi Reseña",
+                review_placeholder_name: "Ahmed B.", review_placeholder_text: "Comparta su experiencia...",
+                no_reviews_msg: "No hay reseñas todavía. ¡Sea el primero en compartir su experiencia!",
+                rating_required: "Por favor seleccione una calificación",
+                review_added: "✅ ¡Gracias por su reseña!",
                 info_overline: "Encuéntrenos", info_title: "Información",
                 info_address_title: "Dirección", info_address_text: "Ruta turística, 7000 La Corniche, Bizerte",
                 info_hours_title: "Horario de Apertura", info_contact_title: "Contáctenos",
@@ -1308,7 +1749,7 @@
                 footer_address: "La Corniche, Bizerte", footer_everyday: "📅 Todos los días",
                 footer_rights: "Todos los derechos reservados.",
                 modal_title: "✅ ¡Reserva Enviada!",
-                modal_message: "Su solicitud de reserva se ha enviado automáticamente al restaurante. Le contactaremos pronto al número que proporcionó para confirmar.",
+                modal_message: "Su solicitud de reserva se ha enviado automáticamente al restaurante. Le contactaremos pronto.",
                 modal_close: "¡Perfecto! 🎉",
                 toast_added: "añadido", toast_removed: "eliminado",
                 toast_success: "✅ ¡Reserva enviada con éxito!",
@@ -1317,12 +1758,12 @@
             },
             it: {
                 nav_home: "Home", nav_about: "Chi Siamo", nav_menu: "Menu",
-                nav_reservation: "Prenotazione", nav_contact: "Contatto",
+                nav_reservation: "Prenotazione", nav_reviews: "Recensioni", nav_contact: "Contatto",
                 hero_badge: "Caffé - Resto", hero_subtitle: "Sapori del Mediterraneo",
                 hero_tagline: "Dove ogni onda porta un nuovo sapore",
                 hero_reserve_btn: "📅 Prenota un Tavolo", hero_menu_btn: "📋 Vedi Menu",
-                about_overline: "La Nostra Storia", about_title: "Benvenuti al vague bleue",
-                about_p1: "Adagiato in riva al mare sulla Corniche di Biserta, vague bleue è più di un semplice ristorante — è un'esperienza.",
+                about_overline: "La Nostra Storia", about_title: "Benvenuti al Vague Bleue",
+                about_p1: "Adagiato in riva al mare sulla Corniche di Biserta, Vague Bleue è più di un semplice ristorante — è un'esperienza.",
                 about_p2: "Dal caffè italiano Lavazza autentico alle colazioni abbondanti, ogni piatto è preparato con passione.",
                 about_float_text: "Eccellenza del Caffè Italiano",
                 feat_beach: "Vista mare", feat_coffee: "Caffè Lavazza",
@@ -1345,6 +1786,16 @@
                 form_preorder_no: "No — ordinerò al ristorante",
                 form_notes: "Note Speciali", form_submit: "✨ Conferma Prenotazione",
                 form_sending: "Invio in corso...",
+                reviews_overline: "Cosa dicono", reviews_title: "Recensioni dei Clienti",
+                reviews_desc: "Condividi la tua esperienza e scopri cosa pensano i nostri clienti",
+                stat_average: "Valutazione Media", stat_reviews: "Recensioni Clienti", stat_service: "Servizio Appassionato",
+                review_form_title: "✍️ Lascia la tua recensione",
+                review_name: "Il tuo Nome *", review_comment: "La tua Recensione *",
+                review_submit: "⭐ Pubblica la mia Recensione",
+                review_placeholder_name: "Ahmed B.", review_placeholder_text: "Condividi la tua esperienza...",
+                no_reviews_msg: "Nessuna recensione ancora. Sii il primo a condividere la tua esperienza!",
+                rating_required: "Si prega di selezionare una valutazione",
+                review_added: "✅ Grazie per la tua recensione!",
                 info_overline: "Trovaci", info_title: "Informazioni",
                 info_address_title: "Indirizzo", info_address_text: "Strada turistica, 7000 La Corniche, Biserta",
                 info_hours_title: "Orari di Apertura", info_contact_title: "Contattaci",
@@ -1356,7 +1807,7 @@
                 footer_address: "La Corniche, Biserta", footer_everyday: "📅 Ogni giorno",
                 footer_rights: "Tutti i diritti riservati.",
                 modal_title: "✅ Prenotazione Inviata!",
-                modal_message: "La tua richiesta di prenotazione è stata inviata automaticamente al ristorante. Ti contatteremo presto al numero fornito per confermare.",
+                modal_message: "La tua richiesta di prenotazione è stata inviata automaticamente al ristorante. Ti contatteremo presto.",
                 modal_close: "Perfetto! 🎉",
                 toast_added: "aggiunto", toast_removed: "rimosso",
                 toast_success: "✅ Prenotazione inviata con successo!",
@@ -1365,6 +1816,15 @@
             }
         };
 
+        // ============ THEME TOGGLE ============
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeToggle').textContent = currentTheme === 'light' ? '🌙' : '☀️';
+            localStorage.setItem('vaguebleue_theme', currentTheme);
+        }
+
+        // ============ LANGUAGE ============
         function setLanguage(lang) {
             currentLang = lang;
             const t = translations[lang];
@@ -1385,8 +1845,6 @@
                         el.placeholder = t[key];
                     } else if (el.tagName === 'OPTION') {
                         el.textContent = t[key];
-                    } else if (el.classList.contains('btn-text') || el.tagName !== 'BUTTON') {
-                        el.textContent = t[key];
                     } else {
                         const btnText = el.querySelector('.btn-text');
                         if (btnText) btnText.textContent = t[key];
@@ -1395,10 +1853,18 @@
                 }
             });
 
+            // Update placeholders
+            const reviewNameInput = document.getElementById('reviewName');
+            const reviewTextInput = document.getElementById('reviewText');
+            if (reviewNameInput) reviewNameInput.placeholder = t.review_placeholder_name;
+            if (reviewTextInput) reviewTextInput.placeholder = t.review_placeholder_text;
+
             const labels = { fr: 'FR', en: 'EN', ar: 'AR', es: 'ES', it: 'IT' };
             document.getElementById('currentLangLabel').textContent = labels[lang];
             document.getElementById('langDropdown').classList.remove('active');
             updateSelectedItemsDisplay();
+            displayReviews();
+            localStorage.setItem('vaguebleue_lang', lang);
         }
 
         function toggleLangDropdown() {
@@ -1433,7 +1899,7 @@
                 navbar.classList.remove('scrolled');
                 backToTop.classList.remove('visible');
             }
-            const sections = ['hero', 'about', 'menu', 'reservation', 'info'];
+            const sections = ['hero', 'about', 'menu', 'reservation', 'reviews', 'info'];
             let current = '';
             sections.forEach(id => {
                 const section = document.getElementById(id);
@@ -1502,35 +1968,18 @@
             updateSelectedItemsDisplay();
         }
 
-        // QUICK TIME PICKER
         function setQuickTime(time, btn) {
             document.getElementById('resTime').value = time;
             document.querySelectorAll('.quick-time-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
 
-        // Also update quick time buttons when user manually changes time
-        document.addEventListener('DOMContentLoaded', () => {
-            const timeInput = document.getElementById('resTime');
-            timeInput.addEventListener('change', () => {
-                document.querySelectorAll('.quick-time-btn').forEach(b => {
-                    if (b.textContent === timeInput.value) {
-                        b.classList.add('active');
-                    } else {
-                        b.classList.remove('active');
-                    }
-                });
-            });
-        });
-
-        // ✨ AUTOMATIC EMAIL SUBMISSION VIA FORMSUBMIT (FREE)
         async function handleReservation(e) {
             e.preventDefault();
             const t = translations[currentLang] || translations.fr;
             const submitBtn = document.getElementById('submitBtn');
             const btnText = submitBtn.querySelector('.btn-text');
 
-            // Show loading state
             submitBtn.classList.add('loading');
             submitBtn.disabled = true;
             btnText.textContent = t.form_sending;
@@ -1554,12 +2003,10 @@
                 });
             }
 
-            // Build a beautifully formatted email message
-            const emailMessage = 
-`🌊 NOUVELLE RÉSERVATION - vague bleue 🌊
+            const emailMessage = `🌊 NOUVELLE RÉSERVATION - VAGUE BLEUE 🌊
 
 ═══════════════════════════════════
-👤 INFORMATIONS CLIENT
+👤 CLIENT
 ═══════════════════════════════════
 Nom: ${name}
 Téléphone: ${phone}
@@ -1570,7 +2017,7 @@ Email: ${email || 'Non fourni'}
 ═══════════════════════════════════
 Date: ${date}
 Heure: ${time}
-Nombre de personnes: ${guests}
+Personnes: ${guests}
 
 ${itemsList ? `═══════════════════════════════════
 🍽️ PRÉ-COMMANDE
@@ -1579,22 +2026,17 @@ ${itemsList}
 💰 Total estimé: ${total.toFixed(1)} DT
 
 ` : ''}${notes ? `═══════════════════════════════════
-📝 NOTES DU CLIENT
+📝 NOTES
 ═══════════════════════════════════
 ${notes}
 
 ` : ''}═══════════════════════════════════
 ⚡ ACTIONS RAPIDES
 ═══════════════════════════════════
-📞 Appeler le client: ${phone}
+📞 Appeler: ${phone}
 💬 WhatsApp: https://wa.me/${phone.replace(/\D/g, '')}
-
-═══════════════════════════════════
-📍 vague bleue - Route touristique, 7000 La Corniche, Bizerte
-📞 54 884 840
 ═══════════════════════════════════`;
 
-            // Prepare form data for FormSubmit
             const formData = new FormData();
             formData.append('name', name);
             formData.append('phone', phone);
@@ -1611,7 +2053,6 @@ ${notes}
             formData.append('_captcha', 'false');
 
             try {
-                // ✨ AUTOMATIC SEND — NO USER CLICK NEEDED
                 const response = await fetch(`https://formsubmit.co/ajax/${RESTAURANT_EMAIL}`, {
                     method: 'POST',
                     body: formData,
@@ -1619,9 +2060,7 @@ ${notes}
                 });
 
                 if (response.ok) {
-                    // SUCCESS
                     showToast(t.toast_success, 'success');
-
                     const details = document.getElementById('modalDetails');
                     details.innerHTML = `
                         <p style="margin:5px 0;"><strong>Nom:</strong> ${name}</p>
@@ -1634,7 +2073,6 @@ ${notes}
                     `;
                     document.getElementById('successModal').classList.add('active');
 
-                    // Reset form
                     document.getElementById('reservationForm').reset();
                     selectedItems = {};
                     document.querySelectorAll('.menu-item.selected, .breakfast-card.selected').forEach(el => el.classList.remove('selected'));
@@ -1646,9 +2084,7 @@ ${notes}
             } catch (error) {
                 console.error('Error:', error);
                 showToast(t.toast_error, 'error');
-                alert(t.toast_error);
             } finally {
-                // Reset button state
                 submitBtn.classList.remove('loading');
                 submitBtn.disabled = false;
                 btnText.textContent = t.form_submit;
@@ -1686,10 +2122,223 @@ ${notes}
             document.getElementById('resDate').setAttribute('min', today);
         }
 
+        // ============ REVIEWS SYSTEM ============
+        function getReviews() {
+            const saved = localStorage.getItem('vaguebleue_reviews');
+            return saved ? JSON.parse(saved) : [];
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem('vaguebleue_reviews', JSON.stringify(reviews));
+        }
+
+        // Initial sample reviews (only added if no reviews exist)
+        function initializeSampleReviews() {
+            if (getReviews().length === 0) {
+                const sampleReviews = [
+                    {
+                        name: "Sarah M.",
+                        rating: 5,
+                        text: "Un endroit magnifique avec vue sur mer! Le café Lavazza est excellent et le personnel très accueillant. Je recommande vivement!",
+                        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        name: "Karim B.",
+                        rating: 5,
+                        text: "Petit déjeuner Méditerranéen exceptionnel! Ambiance beachy parfaite, très bon rapport qualité-prix. À refaire absolument.",
+                        date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        name: "Amira T.",
+                        rating: 4,
+                        text: "Belle terrasse avec une vue imprenable. Les jus frais sont délicieux et la chicha de qualité. Service parfois un peu lent mais ça vaut le coup!",
+                        date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                saveReviews(sampleReviews);
+            }
+        }
+
+        function getInitials(name) {
+            const parts = name.trim().split(/\s+/);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        }
+
+        function getStarsHTML(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += i <= rating ? '★' : '<span class="empty">★</span>';
+            }
+            return html;
+        }
+
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            
+            const t = translations[currentLang] || translations.fr;
+            const dateFormats = {
+                fr: { today: "Aujourd'hui", yesterday: "Hier", daysAgo: "il y a {n} jours", weeksAgo: "il y a {n} semaines", monthsAgo: "il y a {n} mois" },
+                en: { today: "Today", yesterday: "Yesterday", daysAgo: "{n} days ago", weeksAgo: "{n} weeks ago", monthsAgo: "{n} months ago" },
+                ar: { today: "اليوم", yesterday: "أمس", daysAgo: "منذ {n} أيام", weeksAgo: "منذ {n} أسابيع", monthsAgo: "منذ {n} أشهر" },
+                es: { today: "Hoy", yesterday: "Ayer", daysAgo: "hace {n} días", weeksAgo: "hace {n} semanas", monthsAgo: "hace {n} meses" },
+                it: { today: "Oggi", yesterday: "Ieri", daysAgo: "{n} giorni fa", weeksAgo: "{n} settimane fa", monthsAgo: "{n} mesi fa" }
+            };
+            
+            const fmt = dateFormats[currentLang] || dateFormats.fr;
+            
+            if (diffDays === 0) return fmt.today;
+            if (diffDays === 1) return fmt.yesterday;
+            if (diffDays < 7) return fmt.daysAgo.replace('{n}', diffDays);
+            if (diffDays < 30) return fmt.weeksAgo.replace('{n}', Math.floor(diffDays / 7));
+            return fmt.monthsAgo.replace('{n}', Math.floor(diffDays / 30));
+        }
+
+        function displayReviews() {
+            const reviews = getReviews();
+            const grid = document.getElementById('reviewsGrid');
+            const t = translations[currentLang] || translations.fr;
+
+            // Update stats
+            const count = reviews.length;
+            const avg = count > 0 ? (reviews.reduce((sum, r) => sum + r.rating, 0) / count) : 0;
+            
+            document.getElementById('statCount').textContent = count;
+            document.getElementById('statAverage').textContent = avg.toFixed(1);
+            document.getElementById('statStars').innerHTML = getStarsHTML(Math.round(avg));
+
+            if (count === 0) {
+                grid.innerHTML = `
+                    <div class="no-reviews">
+                        <div class="no-reviews-icon">💬</div>
+                        <p>${t.no_reviews_msg}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort newest first
+            const sorted = [...reviews].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            grid.innerHTML = sorted.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">${getInitials(review.name)}</div>
+                        <div class="review-author">
+                            <div class="review-name">${escapeHtml(review.name)}</div>
+                            <div class="review-date">${formatDate(review.date)}</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">${getStarsHTML(review.rating)}</div>
+                    <div class="review-text">${escapeHtml(review.text)}</div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Star Rating Input
+        function setupStarRating() {
+            const stars = document.querySelectorAll('.star-input');
+            
+            stars.forEach(star => {
+                star.addEventListener('mouseenter', () => {
+                    const value = parseInt(star.dataset.value);
+                    stars.forEach((s, i) => {
+                        if (i < value) s.classList.add('hovered');
+                        else s.classList.remove('hovered');
+                    });
+                });
+                
+                star.addEventListener('mouseleave', () => {
+                    stars.forEach(s => s.classList.remove('hovered'));
+                });
+                
+                star.addEventListener('click', () => {
+                    currentRating = parseInt(star.dataset.value);
+                    stars.forEach((s, i) => {
+                        if (i < currentRating) s.classList.add('active');
+                        else s.classList.remove('active');
+                    });
+                });
+            });
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const t = translations[currentLang] || translations.fr;
+            
+            if (currentRating === 0) {
+                showToast('⚠️ ' + t.rating_required, 'error');
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value.trim();
+            const text = document.getElementById('reviewText').value.trim();
+
+            const newReview = {
+                name: name,
+                rating: currentRating,
+                text: text,
+                date: new Date().toISOString()
+            };
+
+            const reviews = getReviews();
+            reviews.push(newReview);
+            saveReviews(reviews);
+
+            // Reset form
+            document.getElementById('reviewForm').reset();
+            currentRating = 0;
+            document.querySelectorAll('.star-input').forEach(s => s.classList.remove('active'));
+
+            showToast(t.review_added, 'success');
+            displayReviews();
+
+            // Scroll to reviews grid
+            setTimeout(() => {
+                document.getElementById('reviewsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        // ============ INIT ============
         document.addEventListener('DOMContentLoaded', () => {
             createBubbles();
             setMinDate();
-            setLanguage('fr');
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('vaguebleue_theme') || 'light';
+            currentTheme = savedTheme;
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeToggle').textContent = savedTheme === 'light' ? '🌙' : '☀️';
+            
+            // Load saved language
+            const savedLang = localStorage.getItem('vaguebleue_lang') || 'fr';
+            setLanguage(savedLang);
+            
+            // Setup reviews
+            initializeSampleReviews();
+            setupStarRating();
+            displayReviews();
+            
+            // Time input listener
+            const timeInput = document.getElementById('resTime');
+            if (timeInput) {
+                timeInput.addEventListener('change', () => {
+                    document.querySelectorAll('.quick-time-btn').forEach(b => {
+                        b.classList.toggle('active', b.textContent === timeInput.value);
+                    });
+                });
+            }
+            
             setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
         });
     </script>
